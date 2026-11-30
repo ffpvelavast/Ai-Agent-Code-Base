@@ -723,18 +723,51 @@
                 return;
               }
 
-              // ⚡ ALREADY-CRAWLED SITES BUFFER:
-              // Backend already has the pages, but GoHighLevel still needs ~9-10s
-              // to trigger the webhook, attach the document, and finish vector indexing!
+              // ⚡ 4-SCENARIO DUAL-TRACK TIMING & SESSION DETECTION:
+              // 1. Same Contact + Same Site -> Fast-track 1.5s, preserve ongoing chat!
+              // 2. Switched / Different Site -> 12.5s buffer so GHL vector index switches cleanly.
+              // 3. New Contact on same computer -> Clean session purge, fast-track if site was scraped.
               if (isFullyCompleted && pagesCount > 0) {
-                console.log("⚡ ALREADY CRAWLED WEBSITE DETECTED: Giving GHL 9s to finish vector indexing...");
-                if (pollTimer) {
-                  clearInterval(pollTimer);
-                  pollTimer = null;
+                const urlParams = new URLSearchParams(window.location.search);
+                const currentContact = (urlParams.get('phone') || urlParams.get('email') || sessionStorage.getItem('user_phone') || sessionStorage.getItem('user_email') || '').trim();
+                const previousContact = (sessionStorage.getItem("last_active_contact") || '').trim();
+                const previousWebsite = (sessionStorage.getItem("last_active_website") || '').trim();
+
+                const isSameContact = !previousContact || (currentContact && currentContact === previousContact);
+                const isSameWebsite = previousWebsite && previousWebsite === website;
+                const isSameSession = isSameContact && isSameWebsite;
+
+                sessionStorage.setItem("last_active_website", website);
+                if (currentContact) sessionStorage.setItem("last_active_contact", currentContact);
+
+                if (isSameSession) {
+                  console.log("⚡ SCENARIO 2 (Same User + Same Website): Fast-tracking in 1.5s while preserving chat history!");
+                  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+                  if (simulationTimer) { clearInterval(simulationTimer); simulationTimer = null; }
+                  setProgress(100, "Knowledge verified! Resuming conversation...");
+                  setTimeout(function () {
+                    crawlCompleted = true;
+                    loadAgentWidget(true);
+                  }, 1500);
+                  return;
+                } else if (!isSameWebsite) {
+                  console.log("🔄 SCENARIOS 1 & 4 (Switched / New Website): Starting fresh & routing through 12.5s GHL indexing buffer...");
+                  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+                  simulatedMaxProgress = Math.max(simulatedMaxProgress, 86);
+                  setProgress(Math.max(currentVisualProgress, 86), "Knowledge verified! Syncing AI Employee with latest data...");
+                  startGhlIndexingBuffer();
+                  return;
+                } else {
+                  console.log("👤 SCENARIO 3 (New Contact on Cached Site): Opening cleanly in 1.5s!");
+                  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+                  if (simulationTimer) { clearInterval(simulationTimer); simulationTimer = null; }
+                  setProgress(100, "Knowledge ready for your session! Opening AI Employee...");
+                  setTimeout(function () {
+                    crawlCompleted = true;
+                    loadAgentWidget(false);
+                  }, 1500);
+                  return;
                 }
-                setProgress(84, "Connecting AI Employee to your website knowledge...");
-                startGhlIndexingBuffer();
-                return;
               }
 
               // Smoothly map real page counts to visual milestones for FRESH crawls
@@ -837,16 +870,78 @@
       if (bufferProgress >= target) {
         clearInterval(bufferTimer);
         crawlCompleted = true;
-        console.log("GHL INDEXING COMPLETE: Opening AI Agent Widget.");
-        loadAgentWidget();
+        console.log("GHL INDEXING COMPLETE: Opening AI Agent Widget with fresh session.");
+        loadAgentWidget(false);
       }
     }, intervalMs);
+  }
+
+  /* Clean stale GHL chat & voice session tokens ONLY when a REAL new form submission or contact/site change happens */
+  function clearGhlVoiceSession() {
+    const isNewSubmission = sessionStorage.getItem("is_new_form_submission") === "true";
+    const urlParams = new URLSearchParams(window.location.search);
+    const hasUrlParams = !!(urlParams.get('phone') || urlParams.get('email') || urlParams.get('first_name'));
+    const currentContact = (urlParams.get('phone') || urlParams.get('email') || sessionStorage.getItem('user_phone') || sessionStorage.getItem('user_email') || '').trim();
+    const previousContact = (sessionStorage.getItem("last_active_contact") || '').trim();
+    const isDifferentContact = previousContact && currentContact && previousContact !== currentContact;
+
+    if (!isNewSubmission && !(hasUrlParams && isDifferentContact)) {
+      console.log("Existing browsing session detected: preserving in-progress chat history.");
+      return;
+    }
+
+    console.log("New submission/contact detected: performing clean GHL session reset...");
+    sessionStorage.removeItem("is_new_form_submission");
+
+    try {
+      const keysToRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && (key.includes('voice') || key.includes('_lc_') || key.includes('call_session') || key.includes('live_call') || key.includes('msgsndr') || key.includes('leadconnector') || key.includes('lead-connecter') || key.includes('contact_session') || key.includes('session_history') || key.startsWith('v2_') || key.startsWith('v3_') || key.includes('VU1vYA2ZpTbrXSZ2wwtg'))) {
+          keysToRemove.push(key);
+        }
+      }
+      keysToRemove.forEach(k => localStorage.removeItem(k));
+
+      const sessionKeysToRemove = [];
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const key = sessionStorage.key(i);
+        if (key && (key.includes('voice') || key.includes('_lc_') || key.includes('call_session') || key.includes('live_call') || key.includes('msgsndr') || key.includes('leadconnector') || key.includes('lead-connecter') || key.includes('contact_session') || key.startsWith('v2_') || key.startsWith('v3_') || key.includes('VU1vYA2ZpTbrXSZ2wwtg'))) {
+          sessionKeysToRemove.push(key);
+        }
+      }
+      sessionKeysToRemove.forEach(k => sessionStorage.removeItem(k));
+
+      document.cookie.split(";").forEach(c => {
+        const name = c.trim().split("=")[0];
+        if (name && (name.includes("_lc_") || name.includes("leadconnector") || name.includes("lead-connecter") || name.includes("msgsndr") || name.includes("contact_session") || name.startsWith("v2_") || name.startsWith("v3_"))) {
+          document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+          document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=" + window.location.hostname;
+          document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=." + window.location.hostname;
+        }
+      });
+
+      if (window.indexedDB && window.indexedDB.databases) {
+        window.indexedDB.databases().then(dbs => {
+          dbs.forEach(db => {
+            if (db.name && (db.name.includes('leadconnector') || db.name.includes('localforage') || db.name.includes('firebase') || db.name.includes('voice') || db.name.includes('ghl') || db.name.includes('VU1vYA2ZpTbrXSZ2wwtg'))) {
+              window.indexedDB.deleteDatabase(db.name);
+            }
+          });
+        }).catch(() => {});
+      }
+    } catch (e) {
+      console.warn("Could not clear voice session:", e);
+    }
   }
 
   /* ============================================================
      LOAD AGENT WIDGET
      ============================================================ */
-  function loadAgentWidget() {
+  function loadAgentWidget(keepHistory = false) {
+    if (!keepHistory) {
+      clearGhlVoiceSession();
+    }
     if (widgetCompleted) return;
 
     if (window.agentWidgetLoaded) {
@@ -858,26 +953,42 @@
     const container = getElement("agent-widget-loader");
     if (!container) {
       console.error("Agent widget container not found.");
-      setTimeout(loadAgentWidget, 1000);
+      setTimeout(function() { loadAgentWidget(keepHistory); }, 1000);
       return;
     }
 
-    console.log("Loading AI agent widget...");
+    console.log("Loading AI agent widget (keepHistory =", keepHistory, ")...");
     const script = document.createElement("script");
-    script.src = "https://widgets.leadconnectorhq.com/loader.js";
+    script.src = "https://widgets.leadconnectorhq.com/loader.js?t=" + Date.now();
     script.setAttribute("data-resources-url", "https://widgets.leadconnectorhq.com/chat-widget/loader.js");
     script.setAttribute("data-widget-id", "6aaccce19d58142ef9ac2d87");
 
     const urlParams = new URLSearchParams(window.location.search);
-    const firstName = urlParams.get('first_name') || urlParams.get('name');
-    const email = urlParams.get('email');
-    const phone = urlParams.get('phone');
-    const company = urlParams.get('company');
+    const firstName = urlParams.get('first_name') || urlParams.get('name') || sessionStorage.getItem('user_first_name') || localStorage.getItem('user_first_name') || '';
+    const email = urlParams.get('email') || sessionStorage.getItem('user_email') || localStorage.getItem('user_email') || '';
+    const phone = urlParams.get('phone') || sessionStorage.getItem('user_phone') || localStorage.getItem('user_phone') || '';
+    const company = urlParams.get('company') || sessionStorage.getItem('user_company') || localStorage.getItem('user_company') || '';
 
-    if (firstName) script.setAttribute("data-first-name", firstName);
-    if (email) script.setAttribute("data-email", email);
-    if (phone) script.setAttribute("data-phone", phone);
-    if (company) script.setAttribute("data-company", company);
+    if (firstName) {
+      sessionStorage.setItem('user_first_name', firstName);
+      localStorage.setItem('user_first_name', firstName);
+      script.setAttribute("data-first-name", firstName);
+    }
+    if (email) {
+      sessionStorage.setItem('user_email', email);
+      localStorage.setItem('user_email', email);
+      script.setAttribute("data-email", email);
+    }
+    if (phone) {
+      sessionStorage.setItem('user_phone', phone);
+      localStorage.setItem('user_phone', phone);
+      script.setAttribute("data-phone", phone);
+    }
+    if (company) {
+      sessionStorage.setItem('user_company', company);
+      localStorage.setItem('user_company', company);
+      script.setAttribute("data-company", company);
+    }
 
     window.chatWidgetConfig = {
       name: firstName || "",
@@ -890,14 +1001,77 @@
       console.log("Agent widget loader script loaded.");
       window.agentWidgetLoaded = true;
       waitForWidget();
+      startVoiceAutofillWatcher();
     };
 
     script.onerror = function () {
       console.error("Failed to load AI agent widget.");
-      setTimeout(loadAgentWidget, 2000);
+      setTimeout(function() { loadAgentWidget(keepHistory); }, 2000);
     };
 
     container.appendChild(script);
+  }
+
+  function startVoiceAutofillWatcher() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const firstName = urlParams.get('first_name') || urlParams.get('name') || sessionStorage.getItem('user_first_name') || localStorage.getItem('user_first_name') || '';
+    const email = urlParams.get('email') || sessionStorage.getItem('user_email') || localStorage.getItem('user_email') || '';
+    const phone = urlParams.get('phone') || sessionStorage.getItem('user_phone') || localStorage.getItem('user_phone') || '';
+
+    if (!firstName && !email && !phone) return;
+
+    const setReactValue = (input, value) => {
+      if (!input || !value) return;
+      const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
+      if (nativeSetter) {
+        nativeSetter.call(input, value);
+      } else {
+        input.value = value;
+      }
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+
+    function findAllInputsDeep(node, found = []) {
+      if (!node) return found;
+      if (node.tagName === 'INPUT') found.push(node);
+      if (node.shadowRoot) findAllInputsDeep(node.shadowRoot, found);
+      let child = node.firstChild;
+      while (child) {
+        findAllInputsDeep(child, found);
+        child = child.nextSibling;
+      }
+      return found;
+    }
+
+    let attempts = 0;
+    const interval = setInterval(() => {
+      attempts++;
+      const chatWidget = document.querySelector("chat-widget");
+      if (!chatWidget) {
+        if (attempts > 300) clearInterval(interval);
+        return;
+      }
+
+      const allInputs = findAllInputsDeep(chatWidget);
+      if (allInputs.length > 0) {
+        const nameInput = allInputs.find(i => i.name === 'name' || i.id === 'msgsndr_1' || (i.placeholder && i.placeholder.toLowerCase().includes('name')));
+        const emailInput = allInputs.find(i => i.name === 'email' || i.id === 'msgsndr_3' || (i.placeholder && i.placeholder.toLowerCase().includes('email')));
+        const phoneInput = allInputs.find(i => i.type === 'tel' || i.name === 'phone' || i.id === 'msgsndr_2' || (i.placeholder && i.placeholder.toLowerCase().includes('phone')));
+
+        if (nameInput && firstName && (!nameInput.value || nameInput.value !== firstName)) {
+          setReactValue(nameInput, firstName);
+        }
+        if (emailInput && email && (!emailInput.value || emailInput.value !== email)) {
+          setReactValue(emailInput, email);
+        }
+        if (phoneInput && phone && (!phoneInput.value || phoneInput.value !== phone)) {
+          setReactValue(phoneInput, phone);
+        }
+      }
+
+      if (attempts > 600) clearInterval(interval);
+    }, 400);
   }
 
   /* ============================================================

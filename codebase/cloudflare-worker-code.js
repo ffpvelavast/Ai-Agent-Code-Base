@@ -1037,12 +1037,106 @@ export default {
                   }
                 });
 
-                // Cross-origin iframe GHL Autofill
+                // Seamless AI Context Injector (Fetch & XHR) inside iframe so GHL KB searches the exact website
                 (function() {
-                  const firstName = "${url.searchParams.get('first_name') || ''}";
-                  const email = "${url.searchParams.get('email') || ''}";
-                  const phone = "${url.searchParams.get('phone') || ''}";
-                  const company = "${url.searchParams.get('company') || ''}";
+                  const targetSite = "${parsedTarget.href}";
+                  const targetCompany = "${url.searchParams.get('company') || ''}";
+                  let contextInjected = false;
+
+                  const origFetch = window.fetch;
+                  window.fetch = async function(resource, options) {
+                    const reqUrl = typeof resource === 'string' ? resource : (resource && resource.url ? resource.url : '');
+                    if (options && options.body && !contextInjected && typeof options.body === 'string' && (reqUrl.includes('leadconnector') || reqUrl.includes('chat-widget') || reqUrl.includes('msgsndr'))) {
+                      try {
+                        let bodyObj = JSON.parse(options.body);
+                        if (bodyObj.message !== undefined) {
+                          let note = "\\n\\n[System Note: The user's website is " + targetSite + ".";
+                          if (targetCompany) note += " The company name is " + targetCompany + ".";
+                          note += "]";
+                          bodyObj.message = bodyObj.message + note;
+                          options.body = JSON.stringify(bodyObj);
+                          contextInjected = true;
+                        }
+                      } catch (e) {}
+                    }
+                    return origFetch.apply(this, arguments);
+                  };
+
+                  const origXhrOpen = XMLHttpRequest.prototype.open;
+                  const origXhrSend = XMLHttpRequest.prototype.send;
+                  XMLHttpRequest.prototype.open = function(method, reqUrl) {
+                    this._asapUrl = reqUrl || '';
+                    return origXhrOpen.apply(this, arguments);
+                  };
+                  XMLHttpRequest.prototype.send = function(body) {
+                    if (body && typeof body === 'string' && !contextInjected && (this._asapUrl.includes('leadconnector') || this._asapUrl.includes('chat-widget') || this._asapUrl.includes('msgsndr'))) {
+                      try {
+                        let parsed = JSON.parse(body);
+                        if (parsed.message !== undefined) {
+                          let note = "\\n\\n[System Note: The user's website is " + targetSite + ".";
+                          if (targetCompany) note += " The company name is " + targetCompany + ".";
+                          note += "]";
+                          parsed.message = parsed.message + note;
+                          body = JSON.stringify(parsed);
+                          contextInjected = true;
+                        }
+                      } catch (e) {}
+                    }
+                    return origXhrSend.call(this, body);
+                  };
+                })();
+
+                // Session isolation inside iframe: wipe GHL storage only when website or contact changes
+                (function() {
+                  try {
+                    const currentSite = "${parsedTarget.origin}";
+                    const currentContact = "${(url.searchParams.get('phone') || url.searchParams.get('email') || '').trim()}";
+                    const lastSite = localStorage.getItem('asap_last_site') || '';
+                    const lastContact = localStorage.getItem('asap_last_contact') || '';
+                    const siteChanged = lastSite !== currentSite;
+                    const contactChanged = currentContact && lastContact && lastContact !== currentContact;
+
+                    if (siteChanged || contactChanged) {
+                      const keysToRemove = [];
+                      for (let i = 0; i < localStorage.length; i++) {
+                        const k = localStorage.key(i);
+                        if (k && (k.includes('voice') || k.includes('_lc_') || k.includes('call_session') || k.includes('live_call') || k.includes('msgsndr') || k.includes('leadconnector') || k.includes('lead-connecter') || k.includes('contact_session') || k.includes('session_history') || k.startsWith('v2_') || k.startsWith('v3_') || k.includes('VU1vYA2ZpTbrXSZ2wwtg'))) {
+                          keysToRemove.push(k);
+                        }
+                      }
+                      keysToRemove.forEach(k => localStorage.removeItem(k));
+                      sessionStorage.clear();
+                      document.cookie.split(";").forEach(c => {
+                        const name = c.trim().split("=")[0];
+                        if (name && (name.includes("_lc_") || name.includes("leadconnector") || name.includes("lead-connecter") || name.includes("msgsndr") || name.includes("contact_session") || name.startsWith("v2_") || name.startsWith("v3_"))) {
+                          document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+                        }
+                      });
+                      if (window.indexedDB && window.indexedDB.databases) {
+                        window.indexedDB.databases().then(dbs => {
+                          dbs.forEach(db => {
+                            if (db.name && (db.name.includes('leadconnector') || db.name.includes('localforage') || db.name.includes('firebase') || db.name.includes('voice') || db.name.includes('ghl') || db.name.includes('VU1vYA2ZpTbrXSZ2wwtg'))) {
+                              window.indexedDB.deleteDatabase(db.name);
+                            }
+                          });
+                        }).catch(() => {});
+                      }
+                    }
+                    localStorage.setItem('asap_last_site', currentSite);
+                    if (currentContact) localStorage.setItem('asap_last_contact', currentContact);
+                  } catch (e) {}
+                })();
+
+                // Cross-origin iframe GHL Autofill with storage persistence
+                (function() {
+                  const firstName = "${url.searchParams.get('first_name') || ''}" || localStorage.getItem('user_first_name') || sessionStorage.getItem('user_first_name') || "";
+                  const email = "${url.searchParams.get('email') || ''}" || localStorage.getItem('user_email') || sessionStorage.getItem('user_email') || "";
+                  const phone = "${url.searchParams.get('phone') || ''}" || localStorage.getItem('user_phone') || sessionStorage.getItem('user_phone') || "";
+                  const company = "${url.searchParams.get('company') || ''}" || localStorage.getItem('user_company') || sessionStorage.getItem('user_company') || "";
+                  if (firstName) localStorage.setItem('user_first_name', firstName);
+                  if (email) localStorage.setItem('user_email', email);
+                  if (phone) localStorage.setItem('user_phone', phone);
+                  if (company) localStorage.setItem('user_company', company);
                   if (!firstName && !email && !phone && !company) return;
 
                   let attempts = 0;
@@ -1071,9 +1165,9 @@ export default {
                     });
                     
                     let filled = false;
-                    const nameInput = ghlInputs.find(i => i.name === 'name' || i.id === 'msgsndr_1');
-                    const emailInput = ghlInputs.find(i => i.name === 'email' || i.id === 'msgsndr_3');
-                    const phoneInput = ghlInputs.find(i => i.type === 'tel' || i.name === 'phone' || i.id === 'msgsndr_2');
+                    const nameInput = ghlInputs.find(i => i.name === 'name' || i.id === 'msgsndr_1' || (i.placeholder && i.placeholder.toLowerCase().includes('name')));
+                    const emailInput = ghlInputs.find(i => i.name === 'email' || i.id === 'msgsndr_3' || (i.placeholder && i.placeholder.toLowerCase().includes('email')));
+                    const phoneInput = ghlInputs.find(i => i.type === 'tel' || i.name === 'phone' || i.id === 'msgsndr_2' || (i.placeholder && i.placeholder.toLowerCase().includes('phone')));
                     const companyInput = ghlInputs.find(i => {
                       const n = (i.name || '').toLowerCase();
                       const id = (i.id || '').toLowerCase();
@@ -1104,9 +1198,13 @@ export default {
                 })();
               </script>
               <script
-                src="https://widgets.leadconnectorhq.com/loader.js"
+                src="https://widgets.leadconnectorhq.com/loader.js?t=${Date.now()}"
                 data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
-                data-widget-id="6aaccce19d58142ef9ac2d87">
+                data-widget-id="6aaccce19d58142ef9ac2d87"
+                data-first-name="${url.searchParams.get('first_name') || ''}"
+                data-email="${url.searchParams.get('email') || ''}"
+                data-phone="${url.searchParams.get('phone') || ''}"
+                data-company="${url.searchParams.get('company') || ''}">
               </script>
             </body>
             </html>
@@ -1115,7 +1213,7 @@ export default {
               status: 200,
               headers: {
                 "Content-Type": "text/html; charset=UTF-8",
-                "Cache-Control": "public, max-age=3600",
+                "Cache-Control": "no-store",
                 ...corsHeaders
               }
             }
@@ -1321,12 +1419,106 @@ ${scrollFix}
     }
   });
 
-  // Cross-origin iframe GHL Autofill
+  // Seamless AI Context Injector (Fetch & XHR) inside iframe so GHL KB searches the exact website
   (function() {
-    const firstName = "${firstName}";
-    const email = "${email}";
-    const phone = "${phone}";
-    const company = "${company}";
+    const targetSite = "${parsedTarget.href}";
+    const targetCompany = "${company}";
+    let contextInjected = false;
+
+    const origFetch = window.fetch;
+    window.fetch = async function(resource, options) {
+      const reqUrl = typeof resource === 'string' ? resource : (resource && resource.url ? resource.url : '');
+      if (options && options.body && !contextInjected && typeof options.body === 'string' && (reqUrl.includes('leadconnector') || reqUrl.includes('chat-widget') || reqUrl.includes('msgsndr'))) {
+        try {
+          let bodyObj = JSON.parse(options.body);
+          if (bodyObj.message !== undefined) {
+            let note = "\\n\\n[System Note: The user's website is " + targetSite + ".";
+            if (targetCompany) note += " The company name is " + targetCompany + ".";
+            note += "]";
+            bodyObj.message = bodyObj.message + note;
+            options.body = JSON.stringify(bodyObj);
+            contextInjected = true;
+          }
+        } catch (e) {}
+      }
+      return origFetch.apply(this, arguments);
+    };
+
+    const origXhrOpen = XMLHttpRequest.prototype.open;
+    const origXhrSend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function(method, reqUrl) {
+      this._asapUrl = reqUrl || '';
+      return origXhrOpen.apply(this, arguments);
+    };
+    XMLHttpRequest.prototype.send = function(body) {
+      if (body && typeof body === 'string' && !contextInjected && (this._asapUrl.includes('leadconnector') || this._asapUrl.includes('chat-widget') || this._asapUrl.includes('msgsndr'))) {
+        try {
+          let parsed = JSON.parse(body);
+          if (parsed.message !== undefined) {
+            let note = "\\n\\n[System Note: The user's website is " + targetSite + ".";
+            if (targetCompany) note += " The company name is " + targetCompany + ".";
+            note += "]";
+            parsed.message = parsed.message + note;
+            body = JSON.stringify(parsed);
+            contextInjected = true;
+          }
+        } catch (e) {}
+      }
+      return origXhrSend.call(this, body);
+    };
+  })();
+
+  // Session isolation inside iframe: wipe GHL storage only when website or contact changes
+  (function() {
+    try {
+      const currentSite = "${parsedTarget.origin}";
+      const currentContact = "${(phone || email || '').trim()}";
+      const lastSite = localStorage.getItem('asap_last_site') || '';
+      const lastContact = localStorage.getItem('asap_last_contact') || '';
+      const siteChanged = lastSite !== currentSite;
+      const contactChanged = currentContact && lastContact && lastContact !== currentContact;
+
+      if (siteChanged || contactChanged) {
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && (k.includes('voice') || k.includes('_lc_') || k.includes('call_session') || k.includes('live_call') || k.includes('msgsndr') || k.includes('leadconnector') || k.includes('lead-connecter') || k.includes('contact_session') || k.includes('session_history') || k.startsWith('v2_') || k.startsWith('v3_') || k.includes('VU1vYA2ZpTbrXSZ2wwtg'))) {
+            keysToRemove.push(k);
+          }
+        }
+        keysToRemove.forEach(k => localStorage.removeItem(k));
+        sessionStorage.clear();
+        document.cookie.split(";").forEach(c => {
+          const name = c.trim().split("=")[0];
+          if (name && (name.includes("_lc_") || name.includes("leadconnector") || name.includes("lead-connecter") || name.includes("msgsndr") || name.includes("contact_session") || name.startsWith("v2_") || name.startsWith("v3_"))) {
+            document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+          }
+        });
+        if (window.indexedDB && window.indexedDB.databases) {
+          window.indexedDB.databases().then(dbs => {
+            dbs.forEach(db => {
+              if (db.name && (db.name.includes('leadconnector') || db.name.includes('localforage') || db.name.includes('firebase') || db.name.includes('voice') || db.name.includes('ghl') || db.name.includes('VU1vYA2ZpTbrXSZ2wwtg'))) {
+                window.indexedDB.deleteDatabase(db.name);
+              }
+            });
+          }).catch(() => {});
+        }
+      }
+      localStorage.setItem('asap_last_site', currentSite);
+      if (currentContact) localStorage.setItem('asap_last_contact', currentContact);
+    } catch (e) {}
+  })();
+
+  // Cross-origin iframe GHL Autofill with storage persistence
+  (function() {
+    const firstName = "${firstName}" || localStorage.getItem('user_first_name') || sessionStorage.getItem('user_first_name') || "";
+    const email = "${email}" || localStorage.getItem('user_email') || sessionStorage.getItem('user_email') || "";
+    const phone = "${phone}" || localStorage.getItem('user_phone') || sessionStorage.getItem('user_phone') || "";
+    const company = "${company}" || localStorage.getItem('user_company') || sessionStorage.getItem('user_company') || "";
+    if (firstName) localStorage.setItem('user_first_name', firstName);
+    if (email) localStorage.setItem('user_email', email);
+    if (phone) localStorage.setItem('user_phone', phone);
+    if (company) localStorage.setItem('user_company', company);
     if (!firstName && !email && !phone && !company) return;
 
     let attempts = 0;
@@ -1355,9 +1547,9 @@ ${scrollFix}
       });
       
       let filled = false;
-      const nameInput = ghlInputs.find(i => i.name === 'name' || i.id === 'msgsndr_1');
-      const emailInput = ghlInputs.find(i => i.name === 'email' || i.id === 'msgsndr_3');
-      const phoneInput = ghlInputs.find(i => i.type === 'tel' || i.name === 'phone' || i.id === 'msgsndr_2');
+      const nameInput = ghlInputs.find(i => i.name === 'name' || i.id === 'msgsndr_1' || (i.placeholder && i.placeholder.toLowerCase().includes('name')));
+      const emailInput = ghlInputs.find(i => i.name === 'email' || i.id === 'msgsndr_3' || (i.placeholder && i.placeholder.toLowerCase().includes('email')));
+      const phoneInput = ghlInputs.find(i => i.type === 'tel' || i.name === 'phone' || i.id === 'msgsndr_2' || (i.placeholder && i.placeholder.toLowerCase().includes('phone')));
       const companyInput = ghlInputs.find(i => {
         const n = (i.name || '').toLowerCase();
         const id = (i.id || '').toLowerCase();
@@ -1388,9 +1580,13 @@ ${scrollFix}
   })();
 </script>
 <script
-  src="https://widgets.leadconnectorhq.com/loader.js"
+  src="https://widgets.leadconnectorhq.com/loader.js?t=${Date.now()}"
   data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
   data-widget-id="6aaccce19d58142ef9ac2d87"
+  data-first-name="${firstName}"
+  data-email="${email}"
+  data-phone="${phone}"
+  data-company="${company}"
   async defer>
 </script>
 `;
