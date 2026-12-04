@@ -662,7 +662,13 @@ export default {
       if (
         contentType.includes(
           "text/html"
-        )
+        ) ||
+        contentType.includes(
+          "text/plain"
+        ) ||
+        response.status === 403 ||
+        response.status === 429 ||
+        response.status === 503
       ) {
 
         let html = await response.text();
@@ -711,6 +717,10 @@ export default {
           pureText.includes('verifythecaptcha') ||
           // 5. Broad word combos (if it mentions captcha AND robot/human)
           (/captcha/i.test(html) && /robot|human|security check/i.test(html)) ||
+          // 5b. Cloudflare error codes (e.g. 1106, 1020)
+          pureText.includes('errorcode1106') ||
+          pureText.includes('errorcode1020') ||
+          /error\s*code\s*:\s*(1106|1020)/i.test(html) ||
           // 6. Any explicit HTTP block status (if proxy is blocked, fallback to screenshot)
           response.status === 403 || 
           response.status === 429 ||

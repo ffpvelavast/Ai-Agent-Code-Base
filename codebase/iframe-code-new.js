@@ -147,7 +147,7 @@
     "https://mobile-iframe-proxy.ffp-digimarketing.workers.dev/?url=";
 
   const DEFAULT_WEBSITE =
-    "https://stripe.com";
+    "https://www.asapai.ai/";
 
   const AGENT_WIDGET_ID =
     "6aaccce19d58142ef9ac2d87";
@@ -1287,7 +1287,7 @@
 
   background: transparent !important;
 
-  border: none !important;
+  border: 10px solid #1a1a1a !important;
 
   border-radius: 25px !important;
 
@@ -1343,6 +1343,29 @@
 
   z-index: 1 !important;
 
+}
+
+/* Hide persistent scrollbars when idle; show only on hover/scroll */
+.phone-viewport-container::-webkit-scrollbar,
+#ghl-dynamic-iframe::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+.phone-viewport-container::-webkit-scrollbar-track,
+#ghl-dynamic-iframe::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+.phone-viewport-container::-webkit-scrollbar-thumb,
+#ghl-dynamic-iframe::-webkit-scrollbar-thumb {
+  background: transparent !important;
+  border-radius: 9999px !important;
+}
+
+.phone-viewport-container:hover::-webkit-scrollbar-thumb,
+#ghl-dynamic-iframe:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.28) !important;
 }
 
 

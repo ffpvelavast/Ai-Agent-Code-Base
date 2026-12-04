@@ -5,10 +5,17 @@
 
 <div id="dynamic-progress-wrapper" class="asap-anim-screen-wrapper">
 
+  <!-- Top Bar -->
+  <div class="asap-anim-topbar">
+    <div class="asap-anim-brand"><span class="asap-brand-red">asap</span><span class="asap-brand-white">ai</span></div>
+    <div class="asap-anim-topbar-note">Free demo - about a minute</div>
+  </div>
+
   <div class="asap-anim-screen-container">
 
-    <!-- Top Floating Logo: Chrome 'a' with Orbiting Red Sphere -->
+    <!-- Top Floating Logo: Dark Chrome 'a' with Orbiting Red Sphere -->
     <div class="asap-anim-logo-wrap">
+      <div class="asap-anim-orbit-ring-outer"></div>
       <div class="asap-anim-orbit-ring">
         <span class="asap-anim-orbit-sphere"></span>
       </div>
@@ -19,22 +26,28 @@
 
     <!-- Dynamic Business Sub-heading -->
     <div id="asap-anim-kicker" class="asap-anim-kicker">
-      BUILDING YOUR AI EMPLOYEE
+      BUILDING THE AI EMPLOYEE FOR <span class="asap-kicker-company">YOUR BUSINESS</span>
     </div>
 
-    <!-- Rotating / Looping Headline Carousel -->
+    <!-- Bold Sans-Serif Main Headline -->
     <div class="asap-anim-headlines-carousel">
-      <div id="asap-headline-top" class="asap-anim-headline-sub">Building your AI Employee...</div>
-      <div id="asap-headline-main" class="asap-anim-headline-main">Training it on your business...</div>
-      <div id="asap-headline-bot" class="asap-anim-headline-sub">Giving it your brand voice...</div>
+      <div id="asap-headline-top" style="display:none;"></div>
+      <div id="asap-headline-main" class="asap-anim-headline-main">Learning your hours and contacts...</div>
+      <div id="asap-headline-bot" style="display:none;"></div>
     </div>
 
-    <!-- Realtime Red Progress Bar Track -->
-    <div class="asap-anim-bar-track">
-      <div id="dynamic-progress-bar" class="asap-anim-bar-fill" style="width: 0%;"></div>
+    <!-- Realtime Red Progress Bar Track + Meta -->
+    <div class="asap-anim-bar-wrap">
+      <div class="asap-anim-bar-track">
+        <div id="dynamic-progress-bar" class="asap-anim-bar-fill" style="width: 0%;"></div>
+      </div>
+      <div class="asap-anim-bar-meta">
+        <span id="asap-step-counter">Step 1 of 5</span>
+        <span>About a minute</span>
+      </div>
     </div>
 
-    <!-- 5 Animated Looping Activity Steps -->
+    <!-- 5 Activity Steps (2-Column Grid) -->
     <div class="asap-anim-steps-list" id="asap-anim-steps-list">
 
       <!-- Step 1 -->
@@ -42,7 +55,7 @@
         <div class="asap-step-status-icon">
           <svg class="asap-icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>
           <svg class="asap-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3a9 9 0 1 0 9 9" stroke-linecap="round"/></svg>
-          <svg class="asap-icon-done" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <svg class="asap-icon-done" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
         </div>
         <span class="asap-step-label">Reading your website</span>
       </div>
@@ -52,7 +65,7 @@
         <div class="asap-step-status-icon">
           <svg class="asap-icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>
           <svg class="asap-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3a9 9 0 1 0 9 9" stroke-linecap="round"/></svg>
-          <svg class="asap-icon-done" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <svg class="asap-icon-done" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
         </div>
         <span class="asap-step-label">Finding your services</span>
       </div>
@@ -62,9 +75,9 @@
         <div class="asap-step-status-icon">
           <svg class="asap-icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>
           <svg class="asap-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3a9 9 0 1 0 9 9" stroke-linecap="round"/></svg>
-          <svg class="asap-icon-done" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <svg class="asap-icon-done" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
         </div>
-        <span class="asap-step-label">Learning your hours and contact details</span>
+        <span class="asap-step-label">Learning your hours and contacts</span>
       </div>
 
       <!-- Step 4 -->
@@ -72,7 +85,7 @@
         <div class="asap-step-status-icon">
           <svg class="asap-icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>
           <svg class="asap-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3a9 9 0 1 0 9 9" stroke-linecap="round"/></svg>
-          <svg class="asap-icon-done" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <svg class="asap-icon-done" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
         </div>
         <span class="asap-step-label">Writing its greeting</span>
       </div>
@@ -82,28 +95,21 @@
         <div class="asap-step-status-icon">
           <svg class="asap-icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>
           <svg class="asap-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3a9 9 0 1 0 9 9" stroke-linecap="round"/></svg>
-          <svg class="asap-icon-done" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <svg class="asap-icon-done" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
         </div>
         <span class="asap-step-label">Giving it your brand voice</span>
       </div>
 
     </div>
 
-    <!-- WhatsApp Demo Notice Card -->
+    <!-- Inline WhatsApp Demo Notice -->
     <div class="asap-anim-whatsapp-card" id="asap-anim-whatsapp-card">
-      <div class="asap-anim-wa-icon-wrap">
-        <svg class="asap-anim-wa-icon" viewBox="0 0 24 24" fill="none" stroke="#e52e2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-        </svg>
-      </div>
+      <svg class="asap-anim-wa-icon" viewBox="0 0 24 24" fill="none" stroke="#e52e2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
       <div class="asap-anim-wa-text" id="asap-anim-wa-text">
-        We'll also send your demo link to <span class="asap-wa-phone-highlight" id="asap-wa-phone">+65 8123 4567</span> on WhatsApp, so you can come back to it anytime.
+        Hang tight — your AI Employee is being trained on your website. Please keep this tab open.
       </div>
-    </div>
-
-    <!-- Subtle Footer Note -->
-    <div class="asap-anim-bottom-note">
-      Usually takes about a minute. Please keep this page open.
     </div>
 
     <!-- Hidden element to keep setProgress text interface intact for script logs -->
@@ -113,8 +119,8 @@
 
 </div>
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap');
 
   /* ============================================================
      HIDE ALL GHL PAGE SECTIONS WHILE CRAWLING IS IN PROGRESS (LIVE ONLY)
@@ -129,24 +135,52 @@
     opacity: 0 !important;
   }
 
-  /* Full Screen Container */
+  /* Full Screen Container with Subtle Bottom-Right Red Glow */
   .asap-anim-screen-wrapper {
     width: 100%;
     min-height: 100vh;
-    background-color: #121214; /* Deep rich dark backdrop matching screenshot */
+    background-color: #0d0d0f;
+    background-image: radial-gradient(circle at 90% 95%, rgba(165, 22, 22, 0.35) 0%, rgba(13, 13, 15, 0) 55%);
     color: #ffffff;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 60px 24px;
+    padding: 80px 24px 48px;
     box-sizing: border-box;
     position: relative;
   }
 
+  /* Top Bar */
+  .asap-anim-topbar {
+    position: absolute;
+    top: 24px;
+    left: 36px;
+    right: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .asap-anim-brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .asap-brand-red { color: #e52e2e; }
+  .asap-brand-white { color: #ffffff; }
+
+  .asap-anim-topbar-note {
+    font-size: 12.5px;
+    color: #8e8e93;
+    font-weight: 500;
+  }
+
   .asap-anim-screen-container {
     width: 100%;
-    max-width: 580px;
+    max-width: 720px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -156,7 +190,7 @@
   }
 
   /* ----------------------------------------------------
-     TOP 3D LOGO: CHROME 'a' WITH ORBITING RED SPHERE
+     TOP 3D LOGO: DARK CHROME 'a' WITH ORBITING RED SPHERE
      ---------------------------------------------------- */
   .asap-anim-logo-wrap {
     position: relative;
@@ -165,29 +199,35 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 36px;
+    margin-bottom: 24px;
   }
 
-  /* Circular orbit line around logo */
+  .asap-anim-orbit-ring-outer {
+    position: absolute;
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
   .asap-anim-orbit-ring {
     position: absolute;
-    width: 154px;
-    height: 154px;
+    width: 132px;
+    height: 132px;
     border-radius: 50%;
-    border: 1px dashed rgba(255, 255, 255, 0.15);
-    animation: asapOrbitSpin 14s linear infinite;
+    border: 1px solid rgba(229, 46, 46, 0.25);
+    animation: asapOrbitSpin 12s linear infinite;
   }
 
-  /* Red satellite sphere orbiting the ring */
   .asap-anim-orbit-sphere {
     position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 18px;
-    height: 18px;
+    top: -10px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ff6b6b 0%, #e52e2e 55%, #8f0808 100%);
-    box-shadow: 0 4px 14px rgba(229, 46, 46, 0.65);
+    background: radial-gradient(circle at 32% 28%, #ff7b7b 0%, #e52e2e 50%, #7a0606 100%);
+    box-shadow: 0 4px 18px rgba(229, 46, 46, 0.75);
   }
 
   @keyframes asapOrbitSpin {
@@ -195,13 +235,12 @@
     100% { transform: rotate(360deg); }
   }
 
-  /* Chrome circular disk */
   .asap-anim-chrome-disk {
-    width: 110px;
-    height: 110px;
+    width: 104px;
+    height: 104px;
     border-radius: 50%;
-    background: radial-gradient(circle at 38% 32%, #ffffff 0%, #dddddd 25%, #949499 65%, #4f4f54 100%);
-    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    background: radial-gradient(circle at 35% 30%, #48484e 0%, #232328 55%, #0c0c0e 100%);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85), inset 0 2px 5px rgba(255, 255, 255, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -209,72 +248,64 @@
   }
 
   .asap-anim-chrome-letter {
-    font-size: 72px;
+    font-size: 76px;
     font-weight: 900;
     line-height: 1;
-    color: #2b2b30;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+    background: linear-gradient(145deg, #ffffff 0%, #9a9aa2 45%, #2a2a30 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     transform: translateY(-4px);
     user-select: none;
   }
 
   /* Business Name Kicker */
   .asap-anim-kicker {
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 0.15em;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: #8e8e93;
-    margin-bottom: 24px;
-    line-height: 1.3;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .asap-kicker-company {
+    color: #ffffff;
+    font-weight: 800;
   }
 
   /* ----------------------------------------------------
-     HEADLINE CAROUSEL (3 STACKED EDITORIAL TITLES)
+     BOLD SANS-SERIF HEADLINE
      ---------------------------------------------------- */
   .asap-anim-headlines-carousel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    margin-bottom: 32px;
-    min-height: 96px;
-    justify-content: center;
-  }
-
-  .asap-anim-headline-sub {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-style: italic;
-    font-size: 16px;
-    color: #636366;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-    transition: opacity 0.5s ease;
+    margin-bottom: 24px;
   }
 
   .asap-anim-headline-main {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-style: italic;
-    font-size: 32px;
-    font-weight: 600;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 40px;
+    font-weight: 800;
     color: #ffffff;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-    margin: 2px 0;
-    transition: opacity 0.5s ease;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    transition: opacity 0.4s ease;
   }
 
   /* ----------------------------------------------------
-     RED PROGRESS BAR TRACK
+     RED PROGRESS BAR & META
      ---------------------------------------------------- */
+  .asap-anim-bar-wrap {
+    width: 100%;
+    max-width: 540px;
+    margin-bottom: 32px;
+  }
+
   .asap-anim-bar-track {
     width: 100%;
     height: 4px;
     background-color: #2c2c2e;
     border-radius: 9999px;
     overflow: hidden;
-    margin-bottom: 36px;
-    position: relative;
+    margin-bottom: 10px;
   }
 
   .asap-anim-bar-fill {
@@ -286,44 +317,52 @@
     box-shadow: 0 0 12px rgba(229, 46, 46, 0.7);
   }
 
+  .asap-anim-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #8e8e93;
+    font-weight: 500;
+  }
+
   /* ----------------------------------------------------
-     5 ACTIVITY CHECKLIST STEPS
+     5 ACTIVITY CHECKLIST STEPS (2-COLUMN GRID)
      ---------------------------------------------------- */
   .asap-anim-steps-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 36px;
+    row-gap: 16px;
     width: 100%;
-    margin-bottom: 36px;
+    max-width: 540px;
+    margin-bottom: 40px;
     text-align: left;
   }
 
   .asap-anim-step-item {
     display: flex;
     align-items: center;
-    gap: 14px;
-    font-size: 15px;
-    line-height: 1.4;
-    color: #636366; /* Default pending state color */
+    gap: 12px;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: #636366;
     transition: color 0.4s ease;
   }
 
   .asap-step-status-icon {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    position: relative;
   }
 
   .asap-step-status-icon svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
   }
 
-  /* Icon visibility states */
   .asap-icon-pending { display: block; stroke: #48484a; }
   .asap-icon-active { display: none; stroke: #e52e2e; animation: asapSpin 1.1s linear infinite; }
   .asap-icon-done { display: none; color: #e52e2e; }
@@ -333,54 +372,44 @@
     100% { transform: rotate(360deg); }
   }
 
-  /* Active state: Spinner & brighter white text */
   .asap-anim-step-item.active {
     color: #ffffff;
-    font-weight: 500;
+    font-weight: 600;
   }
   .asap-anim-step-item.active .asap-icon-pending { display: none; }
   .asap-anim-step-item.active .asap-icon-active { display: block; }
   .asap-anim-step-item.active .asap-icon-done { display: none; }
 
-  /* Completed state: Red circle checkmark & readable light text */
   .asap-anim-step-item.completed {
-    color: #d1d1d6;
+    color: #e5e5ea;
+    font-weight: 500;
   }
   .asap-anim-step-item.completed .asap-icon-pending { display: none; }
   .asap-anim-step-item.completed .asap-icon-active { display: none; }
   .asap-anim-step-item.completed .asap-icon-done { display: block; }
 
   /* ----------------------------------------------------
-     WHATSAPP NOTICE CARD
+     INLINE WHATSAPP NOTICE
      ---------------------------------------------------- */
   .asap-anim-whatsapp-card {
-    background-color: #1c1c1e;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 18px;
-    padding: 16px 20px;
     display: flex;
-    align-items: flex-start;
-    gap: 14px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     width: 100%;
-    box-sizing: border-box;
-    text-align: left;
-    margin-bottom: 24px;
-  }
-
-  .asap-anim-wa-icon-wrap {
-    margin-top: 2px;
-    flex-shrink: 0;
+    text-align: center;
   }
 
   .asap-anim-wa-icon {
-    width: 20px;
-    height: 20px;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
   }
 
   .asap-anim-wa-text {
-    font-size: 13.5px;
+    font-size: 12.5px;
     line-height: 1.5;
-    color: #aeaeb2;
+    color: #8e8e93;
   }
 
   .asap-wa-phone-highlight {
@@ -388,39 +417,37 @@
     font-weight: 700;
   }
 
-  /* ----------------------------------------------------
-     BOTTOM SUBTLE FOOTER NOTE
-     ---------------------------------------------------- */
-  .asap-anim-bottom-note {
-    font-size: 13px;
-    color: #636366;
-    line-height: 1.4;
+  .asap-wa-change-link {
+    color: #c94a4a;
+    text-decoration: underline;
+    margin-left: 4px;
+    font-weight: 500;
   }
 
   /* Responsive Mobile Tweaks */
   @media (max-width: 640px) {
+    .asap-anim-topbar {
+      left: 18px;
+      right: 18px;
+      top: 18px;
+    }
     .asap-anim-screen-wrapper {
-      padding: 40px 18px;
+      padding: 72px 18px 36px;
     }
     .asap-anim-logo-wrap {
-      transform: scale(0.9);
-      margin-bottom: 24px;
+      transform: scale(0.88);
+      margin-bottom: 16px;
     }
     .asap-anim-headline-main {
       font-size: 26px;
     }
-    .asap-anim-headline-sub {
-      font-size: 14px;
-    }
-    .asap-anim-step-item {
-      font-size: 14px;
-      gap: 12px;
+    .asap-anim-steps-list {
+      grid-template-columns: 1fr;
+      row-gap: 12px;
     }
     .asap-anim-whatsapp-card {
-      padding: 14px 16px;
-    }
-    .asap-anim-wa-text {
-      font-size: 12.5px;
+      flex-direction: column;
+      gap: 6px;
     }
   }
 </style>
@@ -553,6 +580,7 @@
     ];
 
     let activeSet = false;
+    let currentStepNum = 5;
 
     steps.forEach((step, idx) => {
       const el = document.getElementById(step.id);
@@ -565,10 +593,16 @@
         el.classList.remove("completed");
         el.classList.add("active");
         activeSet = true;
+        currentStepNum = idx + 1;
       } else {
         el.classList.remove("active", "completed");
       }
     });
+
+    const counterEl = getElement("asap-step-counter");
+    if (counterEl) {
+      counterEl.textContent = "Step " + currentStepNum + " of 5";
+    }
   }
 
   function setProgress(percentage, message) {
@@ -659,7 +693,7 @@
            params.get("url") || 
            localStorage.getItem("user_submitted_website") || 
            sessionStorage.getItem("user_submitted_website") || 
-           "";
+           "https://www.asapai.ai/";
   }
 
   function getOperationId() {
@@ -1229,6 +1263,25 @@
 
     checkCrawl();
     pollTimer = setInterval(checkCrawl, POLL_INTERVAL);
+
+    // In GHL Preview without a ?website= param, smoothly animate through all 5 steps so preview never gets stuck
+    const previewParams = new URLSearchParams(window.location.search);
+    const isGhlPreview = window.location.href.toLowerCase().includes("/preview/") && !previewParams.get("website");
+    if (isGhlPreview) {
+      console.log("GHL Preview mode detected (no ?website= param): running smooth 5-second preview animation...");
+      clearInterval(pollTimer);
+      pollTimer = null;
+      let previewPct = 5;
+      const previewTimer = setInterval(function () {
+        previewPct = Math.min(100, previewPct + 5);
+        setProgress(previewPct, "Previewing AI Employee setup...");
+        if (previewPct >= 100) {
+          clearInterval(previewTimer);
+          crawlCompleted = true;
+          loadAgentWidget(true);
+        }
+      }, 250);
+    }
   }
 
   if (document.readyState === "loading") {

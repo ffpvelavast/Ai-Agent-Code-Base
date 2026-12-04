@@ -1,0 +1,443 @@
+<!-- ==========================================================================
+     ASAP AI V5 - DEMO PAGE SECTION 01: YOUR DEMO (LEFT SIDE - STATIC DESIGN)
+     File: src/gohighlevel/v5/ghl-thankyou-page-screens/section-01-demo-left.html
+     
+     Usage:
+     - Paste into a GoHighLevel Custom HTML/JS element inside the Section 01 Left Column
+       (paired with the right-side phone/iframe inside a Beige #F4F0EB floating section).
+     - Static V5 Design (ready to wire dynamic company/website/phone/QR later):
+       * Eyebrow: "01 —— YOUR PERSONALISED DEMO · BUILT IN 52 SECONDS"
+       * Title: "Ageless Medical," (#1A1A1A) / "meet your AI Employee." (#FF3131)
+       * Subtitle: "Trained on agelessmedical.com.sg. Tap the chat on the phone, type or use the mic, and ask what your customers ask."
+       * "TRY ASKING" + 3 white pills + 1 red-tinted "Boundary test" pill
+       * One Unified WhatsApp Card (flat white, 1px #E4DED4 border, no shadow):
+         - Green WhatsApp icon with ✓ badge + "Your demo link is on WhatsApp" + "Sent to +65 9066 1077 · Resend"
+         - Desktop-only QR code placeholder on right (hidden on mobile)
+         - Beige link bar ("demo.asapai.ai/ageless-medical") + "Copy link" button
+         - Dark #1A1A1A pill button: "This is too cool! I must share with my colleague"
+     ========================================================================== -->
+
+<div id="section-demo-left" class="asap-v5-d1-left">
+  <!-- Eyebrow -->
+  <div class="asap-v5-eyebrow">
+    <span>YOUR PERSONALISED DEMO · BUILT IN SECONDS</span>
+  </div>
+
+  <!-- Headline -->
+  <h1 class="asap-v5-d1-title">
+    <span id="asap-hero-company">Your Business</span>,<br>
+    <span class="asap-v5-red">meet your<br>AI Employee.</span>
+  </h1>
+
+  <!-- Subtitle -->
+  <p class="asap-v5-d1-lead">
+    Trained on <strong id="asap-hero-website">your website</strong>. Tap the chat on the phone, type or use the mic, and ask what your customers ask.
+  </p>
+
+  <!-- Try Asking Prompts (Generic for any business) -->
+  <div class="asap-v5-d1-try-label">TRY ASKING</div>
+  <div class="asap-v5-d1-chips">
+    <button type="button" class="asap-v5-d1-chip">What services or packages do you offer?</button>
+    <button type="button" class="asap-v5-d1-chip">Can I book an appointment this week?</button>
+    <button type="button" class="asap-v5-d1-chip">Where are you located, and what are your hours?</button>
+    <button type="button" class="asap-v5-d1-chip asap-v5-d1-chip--boundary">
+      <span class="asap-v5-red">Boundary test</span> · Can you give me a custom discount or waive your terms?
+    </button>
+  </div>
+
+  <!-- One Unified WhatsApp Card -->
+  <div class="asap-v5-wa-card">
+    <!-- Top Row: Status + QR -->
+    <div class="asap-v5-wa-top">
+      <div class="asap-v5-wa-status-left">
+        <div class="asap-v5-wa-icon-circle">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#FFFFFF" class="bi bi-whatsapp" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+          </svg>
+          <span class="asap-v5-wa-check-badge">
+            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+        </div>
+        <div>
+          <div class="asap-v5-wa-title">Share this with a friend or colleague</div>
+          <div class="asap-v5-wa-sub">
+            They can build their own AI Employee in ~60 seconds
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop-only QR Code -->
+      <div class="asap-v5-wa-qr" aria-label="QR code to open demo landing page">
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=104x104&data=https%3A%2F%2Fdemo.asapai.ai%2Flanding-page-page"
+          alt="QR code for demo.asapai.ai/landing-page-page"
+          width="52"
+          height="52"
+          style="border-radius: 4px; display: block;"
+        />
+      </div>
+    </div>
+
+    <!-- Middle Row: Copy Link Bar -->
+    <div class="asap-v5-wa-link-bar">
+      <div class="asap-v5-wa-link-text">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8A90" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+        <span class="asap-v5-wa-url">demo.asapai.ai/<strong>landing-page-page</strong></span>
+      </div>
+      <button type="button" id="asap-copy-link-btn" class="asap-v5-wa-copy-btn">Copy link</button>
+    </div>
+
+    <!-- Bottom Row: Share with Colleague CTA -->
+    <a id="asap-wa-share-btn" href="https://wa.me/?text=Check%20out%20this%20AI%20Employee%20demo%20trained%20on%20your%20own%20website%20in%2060%20seconds%3A%20https%3A%2F%2Fdemo.asapai.ai%2Flanding-page-page" target="_blank" rel="noopener noreferrer" class="asap-v5-wa-share-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#25D366" class="bi bi-whatsapp" viewBox="0 0 16 16">
+        <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+      </svg>
+      <span>This is too cool! I must share with my colleague</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  .asap-v5-d1-left {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: #1A1A1A !important;
+    text-align: left !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .asap-v5-d1-left .asap-v5-eyebrow {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase !important;
+    color: #FF3131 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .asap-v5-d1-left .asap-v5-eyebrow-line {
+    display: inline-block !important;
+    width: 24px !important;
+    height: 1.5px !important;
+    background-color: #FF3131 !important;
+    opacity: 0.7 !important;
+  }
+
+  .asap-v5-d1-title {
+    font-size: 56px !important;
+    font-weight: 800 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.04em !important;
+    margin: 0 0 18px 0 !important;
+    color: #1A1A1A !important;
+  }
+
+  .asap-v5-d1-left .asap-v5-red { color: #FF3131 !important; }
+
+  .asap-v5-d1-lead {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    color: #55565C !important;
+    margin: 0 0 26px 0 !important;
+    max-width: 480px !important;
+  }
+
+  .asap-v5-d1-lead strong {
+    color: #1A1A1A !important;
+    font-weight: 700 !important;
+  }
+
+  /* Try Asking Chips */
+  .asap-v5-d1-try-label {
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: #8A8A90 !important;
+    margin-bottom: 10px !important;
+  }
+
+  .asap-v5-d1-chips {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    margin-bottom: 28px !important;
+  }
+
+  .asap-v5-d1-chip {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 9999px !important;
+    padding: 10px 18px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: #1A1A1A !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+  }
+  .asap-v5-d1-chip:hover {
+    background-color: #FAF8F5 !important;
+    border-color: #D2C9BA !important;
+  }
+
+  .asap-v5-d1-chip--boundary {
+    background-color: rgba(255, 49, 49, 0.06) !important;
+    border-color: rgba(255, 49, 49, 0.25) !important;
+  }
+  .asap-v5-d1-chip--boundary .asap-v5-red {
+    font-weight: 700 !important;
+  }
+
+  /* Unified WhatsApp Card */
+  .asap-v5-wa-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 20px !important;
+    padding: 20px !important;
+    max-width: 470px !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  .asap-v5-wa-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+  }
+
+  .asap-v5-wa-status-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .asap-v5-wa-icon-circle {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 9999px !important;
+    background-color: #25D366 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    flex-shrink: 0 !important;
+  }
+
+  .asap-v5-wa-check-badge {
+    width: 15px !important;
+    height: 15px !important;
+    border-radius: 9999px !important;
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #25D366 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: absolute !important;
+    bottom: -2px !important;
+    right: -2px !important;
+  }
+
+  .asap-v5-wa-title {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: #1A1A1A !important;
+    line-height: 1.25 !important;
+  }
+
+  .asap-v5-wa-sub {
+    font-size: 12.5px !important;
+    color: #55565C !important;
+    margin-top: 2px !important;
+  }
+
+  .asap-v5-wa-resend {
+    color: #1A1A1A !important;
+    font-weight: 600 !important;
+    text-decoration: underline !important;
+  }
+
+  .asap-v5-wa-qr {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .asap-v5-wa-link-bar {
+    background-color: #F4F0EB !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 12px !important;
+    padding: 8px 8px 8px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  .asap-v5-wa-link-text {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+
+  .asap-v5-wa-url {
+    font-size: 13px !important;
+    color: #55565C !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .asap-v5-wa-url strong {
+    color: #1A1A1A !important;
+    font-weight: 700 !important;
+  }
+
+  .asap-v5-wa-copy-btn {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4DED4 !important;
+    border-radius: 8px !important;
+    padding: 7px 14px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    color: #1A1A1A !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    box-shadow: none !important;
+  }
+  .asap-v5-wa-copy-btn:hover { background-color: #FAF8F5 !important; }
+
+  .asap-v5-wa-share-btn {
+    background-color: #1A1A1A !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 9999px !important;
+    padding: 14px 20px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+  .asap-v5-wa-share-btn:hover { background-color: #2B2B2F !important; }
+
+  @media (max-width: 768px) {
+    .asap-v5-d1-title { font-size: 38px !important; }
+    .asap-v5-d1-lead { font-size: 15px !important; }
+    .asap-v5-wa-qr { display: none !important; }
+    .asap-v5-wa-card { max-width: 100% !important; }
+  }
+</style>
+
+<script>
+  (function () {
+    const SHARE_URL = 'https://demo.asapai.ai/landing-page-page';
+    const params = new URLSearchParams(window.location.search);
+
+    function cleanParam(val) {
+      if (!val) return '';
+      const trimmed = val.trim();
+      // Ignore unreplaced GHL merge tags like {{contact.companyname}}
+      if (trimmed.startsWith('{{') && trimmed.endsWith('}}')) return '';
+      return trimmed;
+    }
+
+    function formatDomain(rawUrl) {
+      if (!rawUrl) return '';
+      return rawUrl
+        .replace(/^https?:\/\//i, '')
+        .replace(/^www\./i, '')
+        .replace(/\/.*$/, '')
+        .trim();
+    }
+
+    // 1. Resolve Company Name (URL param -> storage -> first_name -> fallback)
+    const company =
+      cleanParam(params.get('company')) ||
+      cleanParam(params.get('company_name')) ||
+      localStorage.getItem('user_company') ||
+      sessionStorage.getItem('user_company') ||
+      cleanParam(params.get('first_name')) ||
+      localStorage.getItem('user_first_name') ||
+      sessionStorage.getItem('user_first_name') ||
+      'Your Business';
+
+    if (company && company !== 'Your Business') {
+      localStorage.setItem('user_company', company);
+      sessionStorage.setItem('user_company', company);
+    }
+
+    const companyEl = document.getElementById('asap-hero-company');
+    if (companyEl) companyEl.textContent = company;
+
+    // 2. Resolve Website (URL param -> storage -> fallback)
+    const rawWebsite =
+      cleanParam(params.get('website')) ||
+      cleanParam(params.get('company_website')) ||
+      cleanParam(params.get('url')) ||
+      localStorage.getItem('user_submitted_website') ||
+      sessionStorage.getItem('user_submitted_website') ||
+      '';
+
+    if (rawWebsite) {
+      localStorage.setItem('user_submitted_website', rawWebsite);
+      sessionStorage.setItem('user_submitted_website', rawWebsite);
+    }
+
+    const websiteEl = document.getElementById('asap-hero-website');
+    if (websiteEl) {
+      websiteEl.textContent = formatDomain(rawWebsite) || 'your website';
+    }
+
+    // 3. Copy Share Link button
+    const copyBtn = document.getElementById('asap-copy-link-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(SHARE_URL).then(function () {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () {
+              copyBtn.textContent = 'Copy link';
+            }, 2000);
+          });
+        }
+      });
+    }
+
+    // 4. Interactive "Try Asking" chips (copy prompt on click)
+    document.querySelectorAll('.asap-v5-d1-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        const originalHtml = chip.innerHTML;
+        const promptText = chip.textContent.replace(/^Boundary test\s*·\s*/i, '').trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(promptText).then(function () {
+            chip.textContent = 'Copied! Paste in chat →';
+            setTimeout(function () {
+              chip.innerHTML = originalHtml;
+            }, 1800);
+          });
+        }
+      });
+    });
+  })();
+</script>
