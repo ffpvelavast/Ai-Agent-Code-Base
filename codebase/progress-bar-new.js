@@ -856,9 +856,14 @@
         else if (simulatedStep > 55) msg = "Learning your hours and contact details...";
         setProgress(simulatedStep, msg);
       } else if (currentVisualProgress >= 82 && !crawlCompleted) {
-        if (pollCount >= 36) {
-          // If > 90 seconds pass (e.g. invalid URL or blocked site)
-          setProgress(82, "Taking longer than usual. Please verify the website URL or refresh to retry.");
+        if (pollCount >= 24) {
+          // Safety timeout (~60s): reveal demo gracefully instead of hanging at 82%
+          console.warn("⚠️ Crawl safety timeout reached (60s): opening AI Agent Widget gracefully.");
+          if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+          if (simulationTimer) { clearInterval(simulationTimer); simulationTimer = null; }
+          crawlCompleted = true;
+          setProgress(100, "AI Employee ready! Opening live demo...");
+          loadAgentWidget(false);
         } else {
           setProgress(82, "Analyzing clinic services and location...");
         }
@@ -881,9 +886,9 @@
       simulationTimer = null;
     }
 
-    let bufferProgress = Math.max(86, currentVisualProgress);
+    let bufferProgress = Math.max(50, currentVisualProgress);
     const target = 100;
-    const durationMs = 12500; // 12.5 seconds optimal buffer for GHL vector embedding
+    const durationMs = 18000; // 18 seconds optimal buffer for GHL vector embedding
     const intervalMs = 500;
     const increment = (target - bufferProgress) / (durationMs / intervalMs);
 

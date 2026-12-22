@@ -47,9 +47,7 @@
       </div>
 
 
-      <!-- Phone Home Bar -->
 
-      <div class="phone-home-bar"></div>
 
     </div>
 
@@ -1287,7 +1285,7 @@
 
   background: transparent !important;
 
-  border: 10px solid #1a1a1a !important;
+  border: 12px solid #1a1a1a !important;
 
   border-radius: 25px !important;
 

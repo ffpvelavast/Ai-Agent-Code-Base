@@ -770,7 +770,7 @@ export default {
               const fcController = new AbortController();
               const fcTimeout = setTimeout(() => fcController.abort(), 25000); // 25s timeout for fullPage
 
-              const fcResponse = await fetch("https://api.firecrawl.dev/v1/scrape", {
+              const fcResponse = await fetch("https://api.firecrawl.dev/v2/scrape", {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
